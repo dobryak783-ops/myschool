@@ -1,0 +1,44 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Информация об ученике{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item"><a href="{% url 'main:home' %}">Главная</a></li>
+<li class="breadcrumb-item"><a href="{% url 'main:student_list' %}">Ученики</a></li>
+<li class="breadcrumb-item active">Детали</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-person-lines-fill"></i> Детальная информация</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ФИО:</dt>
+            <dd class="col-sm-9">{{ object.name }}</dd>
+
+            <dt class="col-sm-3">Возраст:</dt>
+            <dd class="col-sm-9">{{ object.age }}</dd>
+
+            <dt class="col-sm-3">Класс:</dt>
+            <dd class="col-sm-9">
+                {% if object.classroom %}
+                    {{ object.classroom }}
+                {% else %}
+                    <span class="text-muted">Не указан</span>
+                {% endif %}
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <a href="{% url 'main:student_list' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Назад
+        </a>
+        <a href="{% url 'main:student_edit' object.pk %}" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Редактировать
+        </a>
+    </div>
+</div>
+{% endblock %}

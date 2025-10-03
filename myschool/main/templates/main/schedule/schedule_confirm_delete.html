@@ -1,0 +1,39 @@
+{% extends 'base/base.html' %}
+{% block title %}Удалить запись расписания{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Подтверждение удаления
+            </h4>
+        </div>
+        <div class="card-body">
+            <h5 class="text-danger">Вы уверены, что хотите удалить эту запись?</h5>
+
+            <div class="alert alert-warning mt-3">
+                <strong>Запись для удаления:</strong><br>
+                {{ schedule.classroom }} - {{ schedule.subject }}<br>
+                {{ schedule.day_of_week }}, {{ schedule.start_time }} - {{ schedule.end_time }}<br>
+                <small class="text-muted">Учитель: {{ schedule.teacher }}</small>
+            </div>
+
+            <p class="text-muted">Это действие нельзя будет отменить.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i> Да, удалить
+                    </button>
+                    <a href="{% url 'main:schedule_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle me-1"></i> Отмена
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

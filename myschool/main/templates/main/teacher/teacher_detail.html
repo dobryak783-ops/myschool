@@ -1,0 +1,16 @@
+{% extends 'base/base.html' %}
+{% block title %}Информация о преподавателе{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Информация о преподавателе</h2>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>ФИО:</strong> {{ teacher.name }}</li>
+    <li class="list-group-item">
+        <strong>Предмет:</strong> {{ teacher.subject.name|default:"(не задан)" }}
+    </li>
+    <li class="list-group-item"><strong>Email:</strong> {{ teacher.email }}</li>
+  </ul>
+  <a href="{% url 'main:teacher_detail' teacher.pk %}" class="btn btn-secondary">Отмена</a>
+</div>
+{% endblock %}

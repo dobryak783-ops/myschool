@@ -1,0 +1,70 @@
+{% extends 'base/base.html' %}
+{% block title %}Детали расписания{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-calendar-event me-2"></i>
+                Детали расписания
+            </h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <strong class="text-muted">Класс:</strong>
+                        <p class="fs-5">{{ schedule.classroom }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong class="text-muted">Предмет:</strong>
+                        <p class="fs-5">{{ schedule.subject }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong class="text-muted">Учитель:</strong>
+                        <p class="fs-5">{{ schedule.teacher }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <strong class="text-muted">День недели:</strong>
+                        <p class="fs-5">{{ schedule.day_of_week }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong class="text-muted">Время начала:</strong>
+                        <p class="fs-5">{{ schedule.start_time }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong class="text-muted">Время окончания:</strong>
+                        <p class="fs-5">{{ schedule.end_time }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'main:schedule_list' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Назад к списку
+                </a>
+
+                {% if perms.main.change_schedule %}
+                <a href="{% url 'main:schedule_edit' schedule.pk %}" class="btn btn-warning ms-2">
+                    <i class="bi bi-pencil me-1"></i> Редактировать
+                </a>
+                {% endif %}
+
+                {% if perms.main.delete_schedule and user.is_superuser %}
+                <a href="{% url 'main:schedule_delete' schedule.pk %}" class="btn btn-danger ms-2">
+                    <i class="bi bi-trash me-1"></i> Удалить
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

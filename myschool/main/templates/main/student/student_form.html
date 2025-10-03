@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}{% if object %}Редактирование{% else %}Создание{% endif %} ученика{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item"><a href="{% url 'main:student_list' %}">Ученики</a></li>
+<li class="breadcrumb-item active" aria-current="page">
+    {% if object %}Редактирование{% else %}Создание{% endif %}
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h4 class="mb-0">
+            <i class="bi bi-person-{% if object %}plus{% else %}add{% endif %}"></i>
+            {% if object %}Редактирование{% else %}Добавление{% endif %} ученика
+        </h4>
+    </div>
+
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    {% include 'includes/forms/default_form.html' %}
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="{% url 'main:student_list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Назад
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Сохранить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

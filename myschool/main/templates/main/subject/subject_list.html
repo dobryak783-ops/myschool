@@ -1,0 +1,47 @@
+{% extends 'base/base.html' %}
+{% block title %}Предметы{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Список предметов</h2>
+    <a href="{% url 'main:subject_add' %}" class="btn btn-success">
+      <i class="bi bi-plus-circle me-1"></i> Добавить предмет
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Название</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for subject in object_list %}  <!-- Изменил на object_list -->
+        <tr>
+          <td>{{ subject.name }}</td>
+          <td class="text-center">
+            <a href="{% url 'main:subject_detail' subject.pk %}" class="btn btn-sm btn-info me-1">
+              <i class="bi bi-eye"></i>
+            </a>
+            <a href="{% url 'main:subject_edit' subject.pk %}" class="btn btn-sm btn-warning me-1">  <!-- Исправил на subject_edit -->
+              <i class="bi bi-pencil"></i>
+            </a>
+            <a href="{% url 'main:subject_delete' subject.pk %}" class="btn btn-sm btn-danger"
+               onclick="return confirm('Вы уверены, что хотите удалить предмет?');">
+              <i class="bi bi-trash"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" class="text-center text-muted">Нет предметов</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Добавить расписание{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-calendar-plus me-2"></i>
+                {% if form.instance.pk %}Редактировать расписание{% else %}Добавить расписание{% endif %}
+            </h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Класс и Предмет -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Класс *</label>
+                        {% render_field form.classroom class="form-select" %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Предмет *</label>
+                        {% render_field form.subject class="form-select" %}
+                    </div>
+                </div>
+
+                <!-- Учитель и Дни недели -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Учитель *</label>
+                        {% render_field form.teacher class="form-select" %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Дни недели *</label>
+                        <div class="border p-2 rounded">
+                            {% for checkbox in form.days_of_week %}
+                                <div class="form-check">
+                                    {{ checkbox.tag }} {{ checkbox.choice_label }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Время начала и окончания -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Время начала *</label>
+                        {% render_field form.start_time class="form-control" %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Время окончания *</label>
+                        {% render_field form.end_time class="form-control" %}
+                    </div>
+                </div>
+
+                <!-- Даты начала и окончания -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Дата начала *</label>
+                        {% render_field form.start_date class="form-control" %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Дата окончания *</label>
+                        {% render_field form.end_date class="form-control" %}
+                    </div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'main:schedule_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Назад
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save me-1"></i>
+                        {% if form.instance.pk %}Сохранить{% else %}Создать{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base/base.html" %}
+
+{% block title %}Запись о посещаемости{% endblock %}
+
+{% block breadcrumb_items %}
+<li class="breadcrumb-item"><a href="{% url 'main:home' %}">Главная</a></li>
+<li class="breadcrumb-item"><a href="{% url 'main:attendance_list' %}">Посещаемость</a></li>
+<li class="breadcrumb-item active">Просмотр</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0"><i class="bi bi-calendar-event"></i> Запись о посещаемости</h4>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Дата:</dt>
+            <dd class="col-sm-9">{{ object.date|date:"d.m.Y" }}</dd>
+
+            <dt class="col-sm-3">Ученик:</dt>
+            <dd class="col-sm-9">{{ object.student.name }}</dd>
+
+            <dt class="col-sm-3">Класс:</dt>
+            <dd class="col-sm-9">{{ object.student.classroom|default:"Не указан" }}</dd>
+
+            <dt class="col-sm-3">Предмет:</dt>
+            <dd class="col-sm-9">{{ object.subject.name }}</dd>
+
+            <dt class="col-sm-3">Статус:</dt>
+            <dd class="col-sm-9">
+                <span class="badge bg-{% if object.status == 'present' %}success{% elif object.status == 'absent' %}danger{% else %}warning{% endif %}">
+                    {{ object.get_status_display }}
+                </span>
+            </dd>
+        </dl>
+
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'main:attendance_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Вернуться к списку
+            </a>
+            <div class="btn-group">
+                <a href="{% url 'main:attendance_edit' object.pk %}" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Редактировать
+                </a>
+                <a href="{% url 'main:attendance_delete' object.pk %}" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Удалить
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
